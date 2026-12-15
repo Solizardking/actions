@@ -213,3 +213,7 @@ notes about markdown backticks and grouped redirects.
 - `start-validator` and `install-node-with-pnpm`'s nested references still
   point at `@v1`; the reusable workflows do not use them and compose the
   primitives directly instead.
+
+## CLAWD Payout Action (unsigned preview)
+
+Prepare a SOL or classic SPL Token payment without private keys or settlement. See [CLAWD Payout Action](./clawd-payout/README.md) for usage, limits and release gates.
