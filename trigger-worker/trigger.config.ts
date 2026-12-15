@@ -1,11 +1,9 @@
 import { defineConfig } from "@trigger.dev/sdk";
 
-const project = process.env.TRIGGER_PROJECT_REF;
-if (!project || !/^proj_[A-Za-z0-9]+$/.test(project)) {
-  throw new Error("Set TRIGGER_PROJECT_REF to the project reference from the Trigger.dev dashboard");
-}
+// Public project reference confirmed by the Trigger.dev GitHub check.
+// No API key or wallet secret belongs in this file.
 export default defineConfig({
-  project,
+  project: "proj_lttxyriarlntlvvrzkht",
   dirs: ["./tasks"],
   runtime: "node-22",
   maxDuration: 30,
