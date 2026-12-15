@@ -4,7 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "trigger dev"
+    "dev": "trigger dev",
+    "check:node": "node -e \"if (process.versions.node.split('.')[0] !== '22') { console.error('Use Node 22 for this worker'); process.exit(1) }\"",
+    "predev": "npm run check:node",
+    "build": "npm run check:node && trigger build",
+    "preinstall": "npm run check:node"
   },
   "dependencies": {
     "@trigger.dev/sdk": "4.9.6",
@@ -12,5 +16,8 @@
   },
   "devDependencies": {
     "trigger.dev": "4.9.6"
+  },
+  "engines": {
+    "node": ">=22 <23"
   }
 }
