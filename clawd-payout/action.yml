@@ -1,0 +1,65 @@
+name: CLAWD Payout Action (unsigned preview)
+description: Prepare unsigned SOL or legacy SPL payouts without a private key
+author: Solana CLAWD
+branding:
+  icon: shield
+  color: purple
+inputs:
+  sender-wallet-address:
+    description: Public fee payer and token owner
+    required: true
+  recipient-wallet-address:
+    description: Public recipient wallet
+    required: true
+  amount:
+    description: Exact decimal token amount
+    required: true
+  token:
+    description: SOL or legacy SPL mint
+    required: true
+  network:
+    description: devnet, testnet, or mainnet-beta (unsigned only)
+    default: devnet
+  timeout:
+    description: Total read-only RPC timeout in milliseconds
+    default: '300000'
+  payment-id:
+    description: Stable identifier for review and reconciliation, not a replay lock
+    required: true
+outputs:
+  plan-ready:
+    description: Whether unsigned preparation succeeded
+    value: ${{ steps.plan.outputs.plan-ready }}
+  success:
+    description: Always false; no payment is executed by this version
+    value: ${{ steps.plan.outputs.success }}
+  error:
+    description: Safe failure summary
+    value: ${{ steps.plan.outputs.error }}
+  transaction:
+    description: Always empty; no submitted transaction signature
+    value: ${{ steps.plan.outputs.transaction }}
+  plan:
+    description: JSON review record
+    value: ${{ steps.plan.outputs.plan }}
+  intent-digest:
+    description: SHA-256 of canonical intent JSON
+    value: ${{ steps.plan.outputs.intent-digest }}
+  unsigned-transaction:
+    description: Base64 unsigned legacy transaction
+    value: ${{ steps.plan.outputs.unsigned-transaction }}
+runs:
+  using: composite
+  steps:
+    - name: Prepare unsigned payment
+      id: plan
+      shell: bash
+      env:
+        CLAWD_SENDER: ${{ inputs.sender-wallet-address }}
+        CLAWD_RECIPIENT: ${{ inputs.recipient-wallet-address }}
+        CLAWD_AMOUNT: ${{ inputs.amount }}
+        CLAWD_TOKEN: ${{ inputs.token }}
+        CLAWD_NETWORK: ${{ inputs.network }}
+        CLAWD_TIMEOUT: ${{ inputs.timeout }}
+        CLAWD_PAYMENT_ID: ${{ inputs.payment-id }}
+      run: node "$GITHUB_ACTION_PATH/plan.mjs"
