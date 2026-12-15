@@ -217,3 +217,7 @@ notes about markdown backticks and grouped redirects.
 ## CLAWD Payout Action (unsigned preview)
 
 Prepare a SOL or classic SPL Token payment without private keys or settlement. See [CLAWD Payout Action](./clawd-payout/README.md) for usage, limits and release gates.
+
+## CLAWD Treasury Review
+
+Prepare a SOL reward instruction for a derived Squads vault without creating a proposal or authorizing execution. See [treasury review](./clawd-treasury/README.md).

@@ -3,11 +3,13 @@ on:
   pull_request:
     paths:
       - 'clawd-payout/**'
+      - 'clawd-treasury/**'
       - '.github/workflows/clawd-payout-test.yml'
   push:
     branches: [main]
     paths:
       - 'clawd-payout/**'
+      - 'clawd-treasury/**'
       - '.github/workflows/clawd-payout-test.yml'
 permissions:
   contents: read
@@ -20,9 +22,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Run offline tests
-        run: node --test clawd-payout/plan.test.mjs
+        run: node --test clawd-payout/plan.test.mjs clawd-treasury/review.test.mjs
       - name: Install independent SDK test dependencies
         working-directory: clawd-payout
         run: npm install --ignore-scripts --no-audit --no-fund --no-package-lock
       - name: Compare against Solana SDK
-        run: node --test clawd-payout/sdk-parity.test.mjs
+        run: node --test clawd-payout/sdk-parity.test.mjs clawd-payout/treasury-parity.test.mjs

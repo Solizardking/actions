@@ -1,0 +1,34 @@
+name: CLAWD Treasury Review
+description: Prepare a SOL reward review for a Squads vault without signing or proposal creation
+author: Solana CLAWD
+inputs:
+  policy-path:
+    description: Path to caller's reviewed policy JSON
+    required: true
+  policy-commit:
+    description: Full commit SHA of the policy revision (caller must verify)
+    required: true
+  request:
+    description: JSON reward request (untrusted until independently reviewed)
+    required: true
+outputs:
+  review-ready:
+    description: Review package prepared; not authorization
+    value: ${{ steps.review.outputs.review-ready }}
+  intent-digest:
+    description: SHA-256 of economic intent
+    value: ${{ steps.review.outputs.intent-digest }}
+  review:
+    description: Review JSON with unsigned inner instruction
+    value: ${{ steps.review.outputs.review }}
+runs:
+  using: composite
+  steps:
+    - name: Prepare treasury review
+      id: review
+      shell: bash
+      env:
+        CLAWD_POLICY_PATH: ${{ inputs.policy-path }}
+        CLAWD_POLICY_COMMIT: ${{ inputs.policy-commit }}
+        CLAWD_REQUEST: ${{ inputs.request }}
+      run: node "$GITHUB_ACTION_PATH/review.mjs"
