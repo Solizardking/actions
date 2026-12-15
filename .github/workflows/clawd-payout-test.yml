@@ -14,10 +14,15 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - name: Run offline tests
         run: node --test clawd-payout/plan.test.mjs
+      - name: Install independent SDK test dependencies
+        working-directory: clawd-payout
+        run: npm install --ignore-scripts --no-audit --no-fund --no-package-lock
+      - name: Compare against Solana SDK
+        run: node --test clawd-payout/sdk-parity.test.mjs

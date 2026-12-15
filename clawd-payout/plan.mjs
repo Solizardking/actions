@@ -92,10 +92,11 @@ function short(n) {
 function u64(n) { const b=Buffer.alloc(8); b.writeBigUInt64LE(n); return b; }
 const meta=(pubkey,writable=false,signer=false)=>({pubkey,writable,signer});
 function ix(program,keys,data) { return {program,keys,data}; }
+// Match TransactionMessage.compileToLegacyMessage account insertion order (program first).
 // Compile a single-signer legacy message; no signing or sending API is present.
 export function compileMessage(sender,blockhash,instructions) {
   const map=new Map([[sender,meta(sender,true,true)]]);
-  for (const ins of instructions) for (const m of [...ins.keys,meta(ins.program)]) {
+  for (const ins of instructions) for (const m of [meta(ins.program),...ins.keys]) {
     const prev=map.get(m.pubkey);
     map.set(m.pubkey,meta(m.pubkey,m.writable||!!prev?.writable,m.signer||!!prev?.signer));
   }
