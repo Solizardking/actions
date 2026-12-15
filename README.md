@@ -221,3 +221,7 @@ Prepare a SOL or classic SPL Token payment without private keys or settlement. S
 ## CLAWD Treasury Review
 
 Prepare a SOL reward instruction for a derived Squads vault without creating a proposal or authorizing execution. See [treasury review](./clawd-treasury/README.md).
+
+## CLAWD × Trigger.dev
+
+[Development review worker](./trigger-worker/README.md) and a local reference reservation ledger; neither authorizes nor executes payments.

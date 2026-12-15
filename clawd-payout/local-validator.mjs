@@ -44,7 +44,7 @@ function prepare(dir){
     console.log(key.toBase58()+' '+join(dir,name+'.json'));
   }
 }
-const methods=new Set(['getVersion','getHealth','getGenesisHash','getBalance','getAccountInfo','getMinimumBalanceForRentExemption','getLatestBlockhash','getFeeForMessage','simulateTransaction']);
+const methods=new Set(['getVersion','getHealth','getSlot','getGenesisHash','getBalance','getAccountInfo','getMinimumBalanceForRentExemption','getLatestBlockhash','getFeeForMessage','simulateTransaction']);
 async function rpc(method,params=[]){
   assert.ok(methods.has(method),'read-only local method required');
   const res=await fetch('http://127.0.0.1:8899',{method:'POST',redirect:'error',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(15000)});
@@ -68,10 +68,11 @@ async function simulate(p,keys){
 async function run(receiptFile){
   let ready=false;
   for(let i=0;i<90;i++){
-    try{if(await rpc('getHealth')==='ok' && (await rpc('getLatestBlockhash',[opts])).value.blockhash){ready=true;break;}}catch{}
+    try{if(await rpc('getHealth')==='ok' && await rpc('getSlot',[opts])>=32 && (await rpc('getLatestBlockhash',[opts])).value.blockhash){ready=true;break;}}catch{}
     await new Promise(r=>setTimeout(r,1000));
   }
-  assert.ok(ready,'validator not ready');
+  assert.ok(ready,'validator not ready or confirmed slot below 32');
+  // Allow genesis-loaded executable programs to become visible to the runtime before simulation.
   for(const program of [TOKEN_PROGRAM_ID,ASSOCIATED_TOKEN_PROGRAM_ID])assert.equal((await raw(program))?.executable,true,'missing SPL program '+addr(program));
   assert.equal((await raw(sender)).lamports,startSol);
   assert.equal(amountOf(await raw(source)),startTokens);
