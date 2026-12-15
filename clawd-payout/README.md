@@ -33,3 +33,7 @@ Outputs: plan-ready=true means an unsigned transaction was prepared. success is 
 New CLAWD implementation; no Uranium Corporation action source was copied. This repository retains its upstream MIT license. Related forks: [Solana Actions/Blinks](https://github.com/Solizardking/solana-actions), [SPL Token](https://github.com/Solizardking/token), [libraries](https://github.com/Solizardking/libraries), [programmatic-signer](https://github.com/Solizardking/programmatic-signer) (devnet only, unaudited per its README), [token-group](https://github.com/Solizardking/token-group), [Squads action](https://github.com/Solizardking/squads-program-action). These are references, not runtime dependencies.
 
 Run offline mock tests: `node --test clawd-payout/plan.test.mjs`.
+
+## Independent SDK parity gate
+
+The test-only SDK dependencies are pinned directly to @solana/web3.js 1.98.4 and @solana/spl-token 0.4.14. Transitive versions are not locked yet; the release gate requires a reviewed lockfile. CI installs with lifecycle scripts disabled. The runtime remains dependency-free. Tests compare 256 deterministic ATA vectors (including off-curve owners) and seven SOL/SPL unsigned wire cases against TransactionMessage.compileToLegacyMessage and official SPL instructions. No real private keys, signatures, RPC traffic or transaction submission in these tests. Local-validator and devnet rehearsals, independent review and formal verification remain separate gates.

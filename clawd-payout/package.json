@@ -1,0 +1,10 @@
+{
+  "name": "clawd-payout-sdk-parity",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "devDependencies": {
+    "@solana/web3.js": "1.98.4",
+    "@solana/spl-token": "0.4.14"
+  }
+}
